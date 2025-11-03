@@ -633,15 +633,20 @@
         }
     </script>
 
-    <script>
-        function sendHeightToParent() {
-            const height = document.documentElement.scrollHeight;
-            window.parent.postMessage({ height: height }, "*");
-        }
+<script>
+  function sendHeightToParent() {
+    const height = document.documentElement.scrollHeight;
+    // Schickt die Höhe an die Elternseite (z. B. tradiwave.com)
+    window.parent.postMessage({ height }, "*");
+  }
 
-        window.addEventListener("load", sendHeightToParent);
-        const resizeObserver = new ResizeObserver(sendHeightToParent);
-        resizeObserver.observe(document.body);
-    </script>
+  // Beim Laden senden
+  window.addEventListener("load", sendHeightToParent);
+
+  // Wenn sich der Inhalt ändert (z. B. Firebase lädt Trades)
+  const resizeObserver = new ResizeObserver(sendHeightToParent);
+  resizeObserver.observe(document.body);
+</script>
+
 </body>
 </html>
