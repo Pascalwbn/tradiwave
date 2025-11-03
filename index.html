@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TradiwavePRO - Live Performance</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1a1429 0%, #0f0a1e 100%);
+            color: #ffffff;
+            padding: 0;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 15px;
+        }
+        
+        @media (min-width: 768px) {
+            .container {
+                max-width: 1200px;
+                padding: 30px;
+            }
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px 0;
+        }
+        
+		
+
+
+/* HERO SECTION */
+.broker-hero {
+    background: linear-gradient(135deg, #0f0f23 0%, #1a0033 50%, #2d0052 100%);
+    padding: 80px 20px 60px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+}
+
+.broker-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 30% 50%, rgba(114, 9, 183, 0.3) 0%, transparent 60%),
+                radial-gradient(circle at 70% 50%, rgba(138, 43, 226, 0.2) 0%, transparent 60%);
+    animation: gradientPulse 8s ease infinite;
+}
+
+.hero-content {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+}
+
+.hero-title {
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #ffffff 0%, #e0c3fc 50%, #8a2be2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: #e0c3fc;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+		
+        .header h1 {
+            font-size: 1.8em;
+            font-weight: 700;
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+        
+        @media (min-width: 768px) {
+            .header h1 {
+                font-size: 2.5em;
+            }
+        }
+        
+        .header p {
+            color: #9ca3af;
+            font-size: 0.95em;
+            font-weight: 400;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        @media (min-width: 640px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 20px;
+            }
+        }
+        
+        .stat-card {
+            background: rgba(168, 85, 247, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(168, 85, 247, 0.4);
+            box-shadow: 0 8px 24px rgba(168, 85, 247, 0.15);
+        }
+        
+        .stat-label {
+            color: #9ca3af;
+            font-size: 0.75em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        
+        .stat-value {
+            font-size: 2em;
+            font-weight: 700;
+            margin-bottom: 6px;
+            line-height: 1;
+        }
+        
+        @media (min-width: 768px) {
+            .stat-value {
+                font-size: 2.5em;
+            }
+        }
+        
+        .stat-change {
+            font-size: 0.85em;
+            opacity: 0.7;
+            font-weight: 500;
+        }
+        
+        .positive {
+            color: #10b981;
+        }
+        
+        .negative {
+            color: #ef4444;
+        }
+        
+        .neutral {
+            color: #a855f7;
+        }
+        
+        .chart-section {
+            background: rgba(168, 85, 247, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            margin-bottom: 25px;
+        }
+        
+        @media (min-width: 768px) {
+            .chart-section {
+                padding: 30px;
+            }
+        }
+        
+        .chart-section h2 {
+            color: #a855f7;
+            margin-bottom: 20px;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+        
+        #equity-chart {
+            width: 100%;
+            height: 200px;
+            margin-top: 10px;
+        }
+        
+        @media (min-width: 768px) {
+            #equity-chart {
+                height: 280px;
+            }
+        }
+        
+        .trades-section {
+            background: rgba(168, 85, 247, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid rgba(168, 85, 247, 0.2);
+        }
+        
+        @media (min-width: 768px) {
+            .trades-section {
+                padding: 30px;
+            }
+        }
+        
+        .trades-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .trades-section h2 {
+            color: #a855f7;
+            font-size: 1.2em;
+            font-weight: 600;
+            margin: 0;
+        }
+        
+        .trades-count {
+            color: #9ca3af;
+            font-size: 0.9em;
+        }
+        
+        .trade-item {
+            background: rgba(30, 20, 40, 0.4);
+            padding: 16px;
+            margin-bottom: 12px;
+            border-radius: 12px;
+            border-left: 3px solid #a855f7;
+            transition: all 0.2s ease;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .trade-item:hover {
+            background: rgba(30, 20, 40, 0.6);
+            transform: translateX(4px);
+        }
+        
+        .trade-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .trade-symbol {
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+        
+        .trade-type {
+            font-size: 0.85em;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+        
+        .trade-type.buy {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+        }
+        
+        .trade-type.sell {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+        
+        .trade-details {
+            color: #9ca3af;
+            font-size: 0.85em;
+            margin-bottom: 8px;
+        }
+        
+        .trade-profit {
+            font-size: 1.3em;
+            font-weight: 700;
+            text-align: right;
+        }
+        
+        .load-more-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .load-more-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(168, 85, 247, 0.3);
+        }
+        
+        .load-more-btn:active {
+            transform: translateY(0);
+        }
+        
+        .load-more-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 60px 20px;
+            color: #9ca3af;
+        }
+        
+        .spinner {
+            border: 3px solid rgba(168, 85, 247, 0.1);
+            border-top: 3px solid #a855f7;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .no-data {
+            text-align: center;
+            padding: 60px 20px;
+            color: #9ca3af;
+        }
+        
+        .no-data h2 {
+            color: #a855f7;
+            margin-bottom: 12px;
+            font-size: 1.5em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+  <!-- HERO SECTION -->
+
+ 
+            <h1 class="hero-title">TradiwavePRO</h1>
+            <p class="hero-subtitle">
+                Live Trading Performance
+            </p>
+  
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p>Lade Trading-Daten...</p>
+        </div>
+
+        <div id="dashboard" style="display: none;">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Trades</div>
+                    <div class="stat-value neutral" id="total-trades">0</div>
+                    <div class="stat-change" id="trades-info">Keine Daten</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-label">Win Rate</div>
+                    <div class="stat-value" id="win-rate">0%</div>
+                    <div class="stat-change" id="win-loss-ratio">-</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-label">Total Profit</div>
+                    <div class="stat-value" id="total-profit">$0.00</div>
+                    <div class="stat-change" id="avg-profit">Ø $0.00</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-label">Best Trade</div>
+                    <div class="stat-value positive" id="best-trade">$0.00</div>
+                    <div class="stat-change" id="best-symbol">-</div>
+                </div>
+            </div>
+
+            <div class="chart-section">
+                <h2>📈 Equity Curve</h2>
+                <canvas id="equity-chart"></canvas>
+            </div>
+
+            <div class="trades-section">
+                <div class="trades-header">
+                    <h2>📊 Recent Trades</h2>
+                    <span class="trades-count" id="showing-count">Showing 0 of 0</span>
+                </div>
+                <div id="trades-container"></div>
+                <button id="load-more-btn" class="load-more-btn" style="display: none;">
+                    Load More Trades
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyByXtnnd6akjUcTLS7mfBMHeJClIqGTYrg",
+            authDomain: "tradiwavepro.firebaseapp.com",
+            databaseURL: "https://tradiwavepro-default-rtdb.europe-west1.firebasedatabase.app",
+            projectId: "tradiwavepro",
+            storageBucket: "tradiwavepro.firebasestorage.app",
+            messagingSenderId: "263549927941",
+            appId: "1:263549927941:web:b0dea908f7aaa46019126c"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+
+        let allTrades = [];
+        let displayedCount = 10; // Start mit 10 Trades
+        const tradesPerPage = 10;
+
+        const tradesRef = ref(database, 'trades');
+        onValue(tradesRef, (snapshot) => {
+            const data = snapshot.val();
+            document.getElementById('loading').style.display = 'none';
+            
+            if (data) {
+                document.getElementById('dashboard').style.display = 'block';
+                updateDashboard(data);
+            } else {
+                document.getElementById('dashboard').innerHTML = '<div class="no-data"><h2>Keine Trading-Daten verfügbar</h2><p>Warte auf den ersten Trade...</p></div>';
+                document.getElementById('dashboard').style.display = 'block';
+            }
+        });
+
+        function updateDashboard(trades) {
+            // Sortiere Trades: NEUESTE ZUERST
+            allTrades = Object.values(trades).sort((a, b) => 
+                new Date(b.closeTime) - new Date(a.closeTime)
+            );
+            
+            const totalTrades = allTrades.length;
+            const winningTrades = allTrades.filter(t => t.profit > 0);
+            const losingTrades = allTrades.filter(t => t.profit < 0);
+            const winRate = ((winningTrades.length / totalTrades) * 100).toFixed(1);
+            const totalProfit = allTrades.reduce((sum, t) => sum + t.profit, 0);
+            const avgProfit = totalProfit / totalTrades;
+            const bestTrade = Math.max(...allTrades.map(t => t.profit));
+            const bestTradeObj = allTrades.find(t => t.profit === bestTrade);
+
+            // Update Stats
+            document.getElementById('total-trades').textContent = totalTrades;
+            document.getElementById('trades-info').textContent = `${winningTrades.length} Wins / ${losingTrades.length} Losses`;
+            
+            const winRateEl = document.getElementById('win-rate');
+            winRateEl.textContent = winRate + '%';
+            winRateEl.className = 'stat-value ' + (parseFloat(winRate) >= 50 ? 'positive' : 'negative');
+            document.getElementById('win-loss-ratio').textContent = `Ratio: ${(winningTrades.length / Math.max(losingTrades.length, 1)).toFixed(2)}`;
+
+            const profitEl = document.getElementById('total-profit');
+            profitEl.textContent = '$' + totalProfit.toFixed(2);
+            profitEl.className = 'stat-value ' + (totalProfit >= 0 ? 'positive' : 'negative');
+            document.getElementById('avg-profit').textContent = 'Ø $' + avgProfit.toFixed(2);
+
+            document.getElementById('best-trade').textContent = '$' + bestTrade.toFixed(2);
+            document.getElementById('best-symbol').textContent = bestTradeObj ? bestTradeObj.symbol : '-';
+
+            // Create Equity Chart
+            createEquityChart([...allTrades].reverse());
+
+            // Display Trades with Pagination
+            displayedCount = Math.min(10, totalTrades); // Reset to 10 when new data arrives
+            displayTrades();
+        }
+
+        function displayTrades() {
+            const container = document.getElementById('trades-container');
+            const loadMoreBtn = document.getElementById('load-more-btn');
+            const showingCount = document.getElementById('showing-count');
+            
+            container.innerHTML = '';
+            
+            // Display trades up to displayedCount
+            const tradesToShow = allTrades.slice(0, displayedCount);
+            
+            tradesToShow.forEach(trade => {
+                const tradeDiv = document.createElement('div');
+                tradeDiv.className = 'trade-item';
+                
+                const profitColor = trade.profit > 0 ? 'positive' : 'negative';
+                const profitSign = trade.profit > 0 ? '+' : '';
+                const typeClass = trade.type === 'BUY' ? 'buy' : 'sell';
+                
+                tradeDiv.innerHTML = `
+                    <div class="trade-header">
+                        <span class="trade-symbol">${trade.symbol}</span>
+                        <span class="trade-type ${typeClass}">${trade.type}</span>
+                        <span class="trade-profit ${profitColor}">${profitSign}$${Math.abs(trade.profit).toFixed(2)}</span>
+                    </div>
+                    <div class="trade-details">📅 ${trade.closeTime}</div>
+                `;
+                container.appendChild(tradeDiv);
+            });
+
+            // Update showing count
+            showingCount.textContent = `Showing ${displayedCount} of ${allTrades.length}`;
+
+            // Show/hide Load More button
+            if (displayedCount < allTrades.length) {
+                loadMoreBtn.style.display = 'block';
+            } else {
+                loadMoreBtn.style.display = 'none';
+            }
+        }
+
+        // Load More Button Event
+        document.getElementById('load-more-btn').addEventListener('click', () => {
+            displayedCount += tradesPerPage;
+            if (displayedCount > allTrades.length) {
+                displayedCount = allTrades.length;
+            }
+            displayTrades();
+        });
+
+        function createEquityChart(tradesArray) {
+            const canvas = document.getElementById('equity-chart');
+            const ctx = canvas.getContext('2d');
+            const dpr = window.devicePixelRatio || 1;
+            
+            canvas.width = canvas.offsetWidth * dpr;
+            canvas.height = canvas.offsetHeight * dpr;
+            ctx.scale(dpr, dpr);
+            
+            const width = canvas.offsetWidth;
+            const height = canvas.offsetHeight;
+            
+            let equity = 0;
+            const equityData = tradesArray.map(trade => {
+                equity += trade.profit;
+                return equity;
+            });
+            
+            if (equityData.length === 0) return;
+            
+            const maxEquity = Math.max(...equityData, 0);
+            const minEquity = Math.min(...equityData, 0);
+            const range = maxEquity - minEquity || 1;
+            const padding = 20;
+            
+            ctx.clearRect(0, 0, width, height);
+            
+            // Grid
+            ctx.strokeStyle = 'rgba(168, 85, 247, 0.1)';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= 4; i++) {
+                const y = padding + (height - 2 * padding) * (i / 4);
+                ctx.beginPath();
+                ctx.moveTo(padding, y);
+                ctx.lineTo(width - padding, y);
+                ctx.stroke();
+            }
+            
+            // Equity Line
+            ctx.beginPath();
+            ctx.strokeStyle = equity >= 0 ? '#10b981' : '#ef4444';
+            ctx.lineWidth = 2.5;
+            
+            equityData.forEach((eq, i) => {
+                const x = padding + ((width - 2 * padding) * i) / (equityData.length - 1);
+                const y = height - padding - ((eq - minEquity) / range) * (height - 2 * padding);
+                
+                if (i === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+            });
+            
+            ctx.stroke();
+            
+            // Gradient Fill
+            ctx.lineTo(width - padding, height - padding);
+            ctx.lineTo(padding, height - padding);
+            ctx.closePath();
+            
+            const gradient = ctx.createLinearGradient(0, padding, 0, height - padding);
+            gradient.addColorStop(0, equity >= 0 ? 'rgba(16, 185, 129, 0.2)' : 'rgba(239, 68, 68, 0.2)');
+            gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = gradient;
+            ctx.fill();
+        }
+    </script>
+
+    <script>
+        function sendHeightToParent() {
+            const height = document.documentElement.scrollHeight;
+            window.parent.postMessage({ height: height }, "*");
+        }
+
+        window.addEventListener("load", sendHeightToParent);
+        const resizeObserver = new ResizeObserver(sendHeightToParent);
+        resizeObserver.observe(document.body);
+    </script>
+</body>
+</html>
